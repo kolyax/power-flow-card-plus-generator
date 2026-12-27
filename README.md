@@ -1,4 +1,7 @@
-# Power Flow Card Plus
+# Power Flow Card Plus Plus (Fork)
+
+> [!NOTE]
+> **This is a fork of [flixlix/power-flow-card-plus](https://github.com/flixlix/power-flow-card-plus)** with an added dedicated **Generator** circle (`entities.generator`) and registered as `type: custom:power-flow-card-plus-plus`.
 
 [![ko-fi support](https://img.shields.io/badge/support-me-ff5e5b?style=flat-square&logo=ko-fi)](https://ko-fi.com/flixlix)
 [![hacs_badge](https://img.shields.io/badge/HACS-Default-41BDF5.svg?style=flat-square)](https://github.com/hacs/integration)
