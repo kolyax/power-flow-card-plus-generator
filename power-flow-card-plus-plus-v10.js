@@ -1,4 +1,4 @@
-var e = (e) => Math.round(e * 100) / 100,
+﻿var e = (e) => Math.round(e * 100) / 100,
   t = (t, n) => {
     let r = t.getBoundingClientRect();
     return {
@@ -6913,7 +6913,7 @@ var Ta = `position:absolute;left:0;top:0;width:1px;height:1px;margin:0;max-width
         viewBox: d,
       },
       p = { animate: e.animate, scale: u.scale, viewBox: d };
-    return w`<div class="flows" aria-hidden="true">${Ro(f)} ${Io(f)} ${Bo(f)} ${Po(f)} ${to(f)} ${$a(f)} ${Va(s, `right-top`, u.rightTopToHome, p)} ${Va(c, `right-bottom`, u.rightBottomToHome, p)} ${Ga(o, e.flows.auxiliary, u.auxiliary, p)} ${GaGen(e.nodes.generator, u.generator, u.battery, u.home, p)}</div>`;
+    return w`<div class="flows" aria-hidden="true">${Ro(f)} ${Io(f)} ${Bo(f)} ${Po(f)} ${to(f)} ${$a(f)} ${Va(s, `right-top`, u.rightTopToHome, p)} ${Va(c, `right-bottom`, u.rightBottomToHome, p)} ${Ga(o, e.flows.auxiliary, u.auxiliary, p)} ${GaGen(e.nodes.generator, l.rightBottom || l.generator, l.battery, l.home, p)}</div>`;
   },
   Uo = (e, t, n) =>
     t.show
