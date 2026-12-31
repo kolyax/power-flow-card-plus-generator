@@ -3596,18 +3596,24 @@ var Be = (e) => {
   at = (e) => {
     if (e.home <= 0)
       return { battery: 0, solar: 0, grid: it, nonFossil: 0, generator: 0 };
-    let t = (t) => it * (t / e.home),
-      n = t(e.batteryToHome),
-      r = t(e.solarToHome),
-      i = t(e.nonFossilToHome),
-      g = t(e.generatorToHome || 0);
-    return {
-      battery: n,
-      solar: r,
-      nonFossil: i,
-      generator: g,
-      grid: Math.max(it - n - r - i - g, 0),
-    };
+    let _b = Math.max(Number(e.batteryToHome) || 0, 0),
+        _s = Math.max(Number(e.solarToHome) || 0, 0),
+        _nf = Math.max(Number(e.nonFossilToHome) || 0, 0),
+        _g = Math.max(Number(e.generatorToHome) || 0, 0),
+        _gridRaw = Math.max(Number(e.gridToHome) || 0, 0),
+        _sum = _b + _s + _nf + _g + _gridRaw,
+        _denom = _sum > 0 ? _sum : Number(e.home) || 1,
+        n = it * (_b / _denom),
+        r = it * (_s / _denom),
+        i = it * (_nf / _denom),
+        g = it * (_g / _denom);
+      return {
+        battery: n,
+        solar: r,
+        nonFossil: i,
+        generator: g,
+        grid: Math.max(it - n - r - i - g, 0),
+      };
   },
   ot = (e, { totals: t, flows: n }, r, i) => {
     var a;
@@ -6078,7 +6084,7 @@ function ha(e) {
     ),
     _ = h.visible.map((e) => e.node),
     v =
-      ((l.flows.generatorToHome = l.generator ? l.generator.total : 0),
+      ((l.flows.generatorToHome = Number((pGen && pGen.has ? pGen.state : 0) || (l.generator && l.generator.total) || 0) || 0),
       st(e, l, f, o)),
     y = !a.disable_dots && !e.pageHidden,
     { leftTop: ee, leftBottom: b, rightTop: x, rightBottom: te } = h.slots,
