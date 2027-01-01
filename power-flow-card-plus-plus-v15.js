@@ -3611,13 +3611,14 @@ var Be = (e) => {
         n = it * (_b / _denom),
         r = it * (_s / _denom),
         i = it * (_nf / _denom),
-        g = it * (_g / _denom);
+        g = it * (_g / _denom),
+        gr = it * (_gridRaw / _denom);
       return {
         battery: n,
         solar: r,
         nonFossil: i,
         generator: g,
-        grid: Math.max(it - n - r - i - g, 0),
+        grid: gr,
       };
   },
   ot = (e, { totals: t, flows: n }, r, i) => {
