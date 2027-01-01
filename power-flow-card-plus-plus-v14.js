@@ -3594,8 +3594,13 @@ var Be = (e) => {
   },
   it = 238.76104,
   at = (e) => {
-    if (e.home <= 0)
+    if (e.home <= 0) {
+      let _g0 = Math.max(Number(e.generatorToHome) || 0, 0);
+      if (_g0 > 0) {
+        return { battery: 0, solar: 0, grid: 0, nonFossil: 0, generator: it };
+      }
       return { battery: 0, solar: 0, grid: it, nonFossil: 0, generator: 0 };
+    }
     let _b = Math.max(Number(e.batteryToHome) || 0, 0),
         _s = Math.max(Number(e.solarToHome) || 0, 0),
         _nf = Math.max(Number(e.nonFossilToHome) || 0, 0),
